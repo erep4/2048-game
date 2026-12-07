@@ -1,0 +1,36 @@
+@use "../abstract/variables" as v;
+
+body {
+  font-family: v.$font-main;
+  background: v.$color-bg-gradient;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  color: v.$color-text;
+}
+
+h1 {
+  font-size: 72px;
+  font-weight: v.$fw-black;
+  letter-spacing: -2px;
+  line-height: 1;
+  color: v.$color-text;
+
+  @media (max-width: v.$bp-mobile) {
+    font-size: 52px;
+  }
+}
+
+p {
+  font-size: 15px;
+  line-height: 1.5;
+  margin-bottom: 20px;
+  color: v.$color-text;
+
+  b {
+    color: #edc22e;
+    font-weight: v.$fw-black;
+  }
+}
