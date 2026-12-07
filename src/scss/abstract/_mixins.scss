@@ -1,0 +1,22 @@
+@use 'variables' as v;
+
+@mixin mobile {
+  @media (max-width: v.$bp-mobile) { @content; }
+}
+
+@mixin focus-ring($color: #edc22e) {
+  &:focus-visible {
+    outline: 3px solid $color;
+    outline-offset: 2px;
+  }
+}
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin motion-safe {
+  @media (prefers-reduced-motion: no-preference) { @content; }
+}

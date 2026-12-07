@@ -1,0 +1,44 @@
+
+$color-bg:            #faf8ef;
+$color-bg-gradient:   linear-gradient(135deg, #faf8ef 0%, #f0e9dd 100%);
+$color-text:          #776e65;
+$color-grid-bg:       #bbada0;
+$color-empty-cell:    rgba(238, 228, 218, 0.35);
+$color-btn:           #8f7a66;
+$color-btn-hover:     #9f8b77;
+$color-light:         #f9f6f2;
+$color-light-dim:     #eee4da;
+
+$tiles: (
+  2:    (#eee4da, #776e65, 42px, null),
+  4:    (#ede0c8, #776e65, 42px, null),
+  8:    (#f2b179, #f9f6f2, 42px, null),
+  16:   (#f59563, #f9f6f2, 42px, null),
+  32:   (#f67c5f, #f9f6f2, 42px, null),
+  64:   (#f65e3b, #f9f6f2, 42px, null),
+  128:  (#edcf72, #f9f6f2, 34px, rgba(243, 215, 116, 0.5)),
+  256:  (#edcc61, #f9f6f2, 34px, rgba(243, 215, 116, 0.6)),
+  512:  (#edc850, #f9f6f2, 34px, rgba(243, 215, 116, 0.7)),
+  1024: (#edc53f, #f9f6f2, 28px, rgba(243, 215, 116, 0.8)),
+  2048: (#edc22e, #f9f6f2, 28px, rgba(243, 215, 116, 1)),
+);
+
+$font-main: 'Clear Sans', 'Helvetica Neue', Arial, sans-serif;
+$fw-bold:   700;
+$fw-black:  800;
+
+$space-xs:  4px;
+$space-sm:  8px;
+$space-md:  12px;
+$space-lg:  16px;
+$space-xl:  24px;
+
+$radius-sm: 6px;
+$radius-md: 8px;
+$radius-lg: 10px;
+
+$shadow-sm: 0 4px 10px rgba(0, 0, 0, 0.12);
+$shadow-md: 0 4px 12px rgba(0, 0, 0, 0.15);
+$shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.15);
+
+$bp-mobile: 520px;
