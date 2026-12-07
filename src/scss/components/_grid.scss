@@ -1,0 +1,69 @@
+@use 'sass:map';
+@use '../abstract/variables' as v;
+@use '../abstract/mixins' as m;
+
+.grid {
+  background: v.$color-grid-bg;
+  border-radius: v.$radius-lg;
+  padding: v.$space-md;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(5, 1fr);
+  gap: v.$space-md;
+  aspect-ratio: 1 / 1;
+  box-shadow: v.$shadow-lg;
+  position: relative;
+  user-select: none; // ← перенесли с body
+
+  @include m.mobile {
+    gap: v.$space-sm;
+    padding: v.$space-sm;
+  }
+}
+
+.cell {
+  @include m.flex-center;
+  background: v.$color-empty-cell;
+  border-radius: v.$radius-sm;
+  font-weight: v.$fw-black;
+  font-size: clamp(20px, 8vw, 42px); // ← responsive без медиазапроса
+  color: v.$color-text;
+  transition: all 0.15s ease;
+
+  &--new {
+    animation: pop 0.2s ease;
+  }
+}
+
+@keyframes pop {
+  0%   { transform: scale(0); }
+  80%  { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+@each $value, $props in v.$tiles {
+  $bg:   nth($props, 1);
+  $fg:   nth($props, 2);
+  $fs:   nth($props, 3);
+  $glow: nth($props, 4);
+
+  .cell[data-value="#{$value}"] {
+    background: $bg;
+    color: $fg;
+    font-size: $fs;
+
+    @if $glow != null {
+      box-shadow: 0 0 20px $glow;
+    }
+
+    @if $value == 2048 {
+      box-shadow: 0 0 35px $glow;
+    }
+
+    @include m.mobile {
+      @if $value >= 1024 { font-size: 20px; }
+      @else if $value >= 128 { font-size: 24px; }
+      @else { font-size: 30px; }
+    }
+  }
+}
