@@ -1,0 +1,76 @@
+@use '../abstract/variables' as v;
+@use '../abstract/mixins' as m;
+
+.playlist {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+}
+
+.playlist__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: v.$radius-sm;
+  background: rgba(238, 228, 218, 0.35);
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+  @include m.focus-ring;
+
+  &:hover {
+    background: rgba(238, 228, 218, 0.55);
+    transform: translateX(2px);
+  }
+
+  &.is-active {
+    background: #edc22e;
+    color: v.$color-text;
+    box-shadow: 0 0 15px rgba(243, 215, 116, 0.5);
+  }
+
+  @include m.mobile {
+    // при необходимости
+  }
+}
+
+.playlist__num {
+  width: 22px;
+  text-align: center;
+  font-weight: v.$fw-black;
+  font-size: 14px;
+  opacity: 0.7;
+  flex-shrink: 0;
+
+  .playlist__item.is-active & { opacity: 1; }
+}
+
+.playlist__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.playlist__title {
+  display: block;
+  font-size: 14px;
+  font-weight: v.$fw-bold;
+  color: inherit;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  @include m.mobile { font-size: 13px; }
+}
+
+.playlist__duration {
+  font-size: 12px;
+  font-weight: v.$fw-bold;
+  opacity: 0.7;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+
+  .playlist__item.is-active & { opacity: 1; }
+}

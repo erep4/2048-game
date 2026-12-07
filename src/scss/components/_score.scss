@@ -1,0 +1,30 @@
+@use '../abstract/variables' as v;
+
+.score-container {
+  background: v.$color-grid-bg;
+  padding: 10px 20px;
+  border-radius: v.$radius-md;
+  min-width: 100px;
+  text-align: center;
+  box-shadow: v.$shadow-md;
+  transition: transform 0.2s ease;
+
+  &:hover { transform: translateY(-2px); }
+}
+
+.score-title {
+  font-size: 13px;
+  font-weight: v.$fw-bold;
+  text-transform: uppercase;
+  color: v.$color-light-dim;
+  letter-spacing: 1px;
+  display: flex;
+  flex-direction: column;
+  gap: v.$space-xs;
+
+  span {
+    font-size: 26px;
+    color: #fff;
+    font-weight: v.$fw-black;
+  }
+}

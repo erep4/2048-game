@@ -1,0 +1,64 @@
+@use '../abstract/variables' as v;
+@use '../abstract/mixins' as m;
+
+.btn-start {
+  width: 100%;
+  margin-top: v.$space-xl;
+  padding: 14px 20px;
+  background: v.$color-btn;
+  color: v.$color-light;
+  border: none;
+  border-radius: v.$radius-md;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: v.$fw-bold;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  box-shadow: v.$shadow-md;
+  transition: background 0.15s ease, transform 0.1s ease;
+  @include m.focus-ring;
+
+  &:hover  { background: v.$color-btn-hover; transform: translateY(-2px); }
+  &:active { transform: translateY(0); }
+}
+
+.btn {
+  width: 44px;
+  height: 44px;
+  @include m.flex-center;
+  background: v.$color-btn;
+  color: v.$color-light;
+  border: none;
+  border-radius: v.$radius-md;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: v.$shadow-sm;
+  transition: background 0.15s ease, transform 0.1s ease;
+  @include m.focus-ring;
+
+  &:hover  { background: v.$color-btn-hover; transform: translateY(-2px); }
+  &:active { transform: translateY(0); }
+
+  &--main {
+    width: 56px;
+    height: 56px;
+    font-size: 22px;
+    background: #edc22e;
+    color: v.$color-text;
+    box-shadow: 0 0 20px rgba(243, 215, 116, 0.6);
+
+    &:hover {
+      background: #edc53f;
+      box-shadow: 0 0 25px rgba(243, 215, 116, 0.8);
+    }
+  }
+
+  @include m.mobile {
+    width: 38px;
+    height: 38px;
+    font-size: 15px;
+
+    &--main { width: 48px; height: 48px; font-size: 18px; }
+  }
+}
