@@ -1,0 +1,15 @@
+@use "../abstract/variables" as v;
+@use "../abstract/mixins" as m;
+
+.container {
+  width: 100%;
+  max-width: 500px;
+}
+
+.info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  gap: 15px;
+}
