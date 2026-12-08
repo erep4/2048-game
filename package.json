@@ -1,0 +1,7 @@
+{
+    "scripts": {
+        "sass": "sass src/scss/main.scss src/css/main.css --watch",
+        "sass:build": "sass src/scss/,ain.scss src/css/main.css --style=compresserd"
+    },
+    "devDependencies": {"sass": "^1.108.2"}
+}
