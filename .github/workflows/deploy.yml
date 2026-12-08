@@ -28,7 +28,7 @@ jobs:
         run: npm run sass:build # Убедитесь, что в package.json есть скрипт "sass:build": "sass src/scss/main.scss css/main.css"
 
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v4
         with:
           path: . # Загружаем всю папку, так как index.html лежит в корне
 
